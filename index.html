@@ -1060,6 +1060,48 @@
     @media (max-width: 480px) {
       .a11y-fab { bottom: 18px; right: 18px; min-height: 58px; padding: 10px 18px; font-size: 1.05rem; }
     }
+
+    /* ---------- Apple-style refinement ---------- */
+    .navbar.scrolled, .navbar { -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+    .navbar.scrolled { background: rgba(15, 23, 42, 0.72); }
+    .nav-links a { font-size: 0.92rem; }
+
+    .hero-content { text-align: center; margin: 0 auto; }
+    .hero-badge { margin-inline: auto; }
+    .hero h1 { font-size: clamp(3rem, 8vw, 6rem); letter-spacing: -0.035em; line-height: 1.04; font-weight: 800; }
+    .motto { margin-inline: auto; border: none; background: none; padding: 0; max-width: 720px; }
+    .motto-he { font-size: clamp(1.25rem, 2.6vw, 1.6rem); font-style: normal; font-weight: 500; color: var(--text-muted); }
+    .motto-en { text-align: center; direction: ltr; color: var(--text-muted); opacity: 0.8; }
+    .hero-sub { margin-inline: auto; font-size: clamp(1.1rem, 2vw, 1.3rem); }
+    .hero-buttons { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-stats .stat-item { text-align: center; }
+
+    section { padding: 130px 0; }
+    .section-header { margin-bottom: 80px; }
+    .section-title { font-size: clamp(2.6rem, 6vw, 4.4rem); letter-spacing: -0.03em; font-weight: 800; }
+    .about-text h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); letter-spacing: -0.03em; font-weight: 800; }
+
+    .services { background: #0b1222; }
+    .service-card { border-radius: 30px; padding: 44px 36px; border-color: rgba(255,255,255,0.06); background: #141f35; }
+    .service-card:hover { transform: translateY(-6px) scale(1.01); }
+
+    .promo { background: linear-gradient(180deg, #0f172a 0%, #0b1222 100%); }
+    .promo-figure { max-width: 980px; margin: 0 auto; border-radius: 30px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.55); border: 1px solid var(--border); background: #000; }
+    .promo-figure video { display: block; width: 100%; height: auto; }
+    .promo-figure figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+    .about-card { border-radius: 36px; }
+    .about-text .about-highlights li { border-radius: 18px; }
+
+    .builder-box { border-radius: 34px; }
+    .btn { border-radius: 980px; }
+    footer { padding-top: 100px; }
+    @media (max-width: 768px) {
+      section { padding: 90px 0; }
+      .section-header { margin-bottom: 52px; }
+      .hero h1 { font-size: clamp(2.6rem, 11vw, 3.6rem); }
+    }
   </style>
 </head>
 <body>
@@ -1148,7 +1190,25 @@
       </div>
     </section>
 
-    <!-- ================= SERVICES ================= -->
+<!-- ================= PROMO VIDEO ================= -->
+    <section class="promo" id="promo" aria-labelledby="promoTitle">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">סרטון</span>
+          <h2 class="section-title" id="promoTitle">אור פלוס, <span>בתנועה</span></h2>
+        </div>
+        <figure class="promo-figure reveal">
+          <video controls playsinline preload="metadata" aria-describedby="promoDesc">
+            <source src="promo.mp4" type="video/mp4">
+            <track kind="captions" srclang="he" label="עברית" src="promo.vtt" default>
+            הדפדפן שלך אינו תומך בהצגת וידאו.
+          </video>
+          <figcaption id="promoDesc">סרטון פרסומת של 14 שניות: אור פלוס, מאמן כושר אישי בפתח תקווה, עם המוטו, ההתמחויות ופרטי הקשר.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+        <!-- ================= SERVICES ================= -->
     <section class="services" id="services">
       <div class="container">
         <div class="section-header reveal">
