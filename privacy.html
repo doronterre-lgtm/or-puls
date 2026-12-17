@@ -47,6 +47,126 @@
     .todo { color: #fde68a; }
     a.inline { color: var(--accent); text-decoration: underline; }
     @media (max-width: 480px) { .wrap { padding: 40px 18px 60px; } }
+      /* ---------- Accessibility widget (older users, low vision, keyboard) ---------- */
+    html { font-size: 17px; }
+    html.a11y-large { font-size: 20px; }
+    html.a11y-xlarge { font-size: 23px; }
+
+    html.a11y-contrast {
+      --bg-main: #000;
+      --bg-card: #0a0a0a;
+      --bg-card-hover: #1a1a1a;
+      --text-main: #fff;
+      --text-muted: #fff;
+      --accent: #ffd21f;
+      --accent-hover: #ffd21f;
+      --border: rgba(255, 255, 255, 0.7);
+    }
+    html.a11y-contrast body { background: #000; color: #fff; }
+    html.a11y-contrast .btn-primary { background: #ffd21f; color: #000; box-shadow: none; }
+    html.a11y-contrast .btn-outline { border-color: #fff; }
+    html.a11y-contrast .btn-whatsapp { background: #25D366; color: #000; }
+    html.a11y-contrast .motto-he,
+    html.a11y-contrast .hero h1 .highlight { color: #ffd21f; background: none; -webkit-text-fill-color: #ffd21f; }
+
+    html.a11y-links a { text-decoration: underline; text-underline-offset: 4px; }
+
+    html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+    html.a11y-motion .reveal { opacity: 1; transform: none; }
+
+    .btn { min-height: 52px; }
+
+    .a11y-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1001;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      background: #1d4ed8;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease;
+    }
+
+    .a11y-fab:hover { transform: scale(1.06); }
+    .a11y-fab svg { width: 36px; height: 36px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .a11y-fab circle { fill: #fff; stroke: none; }
+
+    .a11y-panel {
+      position: fixed;
+      bottom: 100px;
+      right: 24px;
+      z-index: 1000;
+      width: min(340px, calc(100vw - 32px));
+      max-height: calc(100vh - 140px);
+      overflow-y: auto;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 2px solid #94a3b8;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .a11y-panel[hidden] { display: none; }
+
+    .a11y-panel h2 { font-size: 1.2rem; font-weight: 900; margin-bottom: 14px; }
+    .a11y-panel p { font-size: 1rem; font-weight: 500; margin-bottom: 8px; }
+
+    .a11y-group { margin-bottom: 16px; }
+
+    .a11y-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .a11y-panel button,
+    .a11y-panel .a11y-link {
+      display: block;
+      width: 100%;
+      min-height: 50px;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid #94a3b8;
+      background: #0f172a;
+      color: #fff;
+      font-family: 'Heebo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .a11y-row button { flex: 1 1 80px; margin-top: 0; }
+
+    .a11y-panel button[aria-pressed="true"] {
+      background: #ffd21f;
+      color: #000;
+      border-color: #ffd21f;
+    }
+
+    .a11y-panel button:focus-visible,
+    .a11y-panel .a11y-link:focus-visible {
+      outline: 3px solid #ffd21f;
+      outline-offset: 2px;
+    }
+
+    .a11y-panel .a11y-reset { background: transparent; }
+
+    @media (max-width: 480px) {
+      .a11y-fab { bottom: 18px; right: 18px; width: 58px; height: 58px; }
+      .a11y-panel { bottom: 90px; right: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -96,5 +216,108 @@
     <h2>8. שינויים במדיניות</h2>
     <p>אנו עשויים לעדכן מדיניות זו מעת לעת. הגרסה המעודכנת תפורסם בעמוד זה, עם תאריך העדכון.</p>
   </main>
+<!-- ================= ACCESSIBILITY WIDGET ================= -->
+<button type="button" class="a11y-fab" id="a11yToggle" aria-expanded="false" aria-controls="a11yPanel">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="4.5" r="2.2"/>
+    <path d="M4 8.5h16"/>
+    <path d="M12 8.5v5"/>
+    <path d="M12 13.5l-3 7"/>
+    <path d="M12 13.5l3 7"/>
+    <path d="M8 11.5l-4 2"/>
+    <path d="M16 11.5l4 2"/>
+  </svg>
+  <span class="sr-only">פתיחת תפריט נגישות</span>
+</button>
+
+<section class="a11y-panel" id="a11yPanel" role="dialog" aria-labelledby="a11yTitle" hidden>
+  <h2 id="a11yTitle">תפריט נגישות</h2>
+
+  <div class="a11y-group">
+    <p id="a11ySizeLabel">גודל טקסט</p>
+    <div class="a11y-row" role="group" aria-labelledby="a11ySizeLabel">
+      <button type="button" data-a11y="size" data-value="normal" aria-pressed="true">רגיל</button>
+      <button type="button" data-a11y="size" data-value="large" aria-pressed="false">גדול</button>
+      <button type="button" data-a11y="size" data-value="xlarge" aria-pressed="false">גדול מאוד</button>
+    </div>
+  </div>
+
+  <button type="button" data-a11y="contrast" aria-pressed="false">ניגודיות גבוהה</button>
+  <button type="button" data-a11y="links" aria-pressed="false">הדגשת קישורים</button>
+  <button type="button" data-a11y="motion" aria-pressed="false">עצירת אנימציות</button>
+  <button type="button" class="a11y-reset" id="a11yReset">איפוס ההגדרות</button>
+  <a class="a11y-link" href="accessibility.html">הצהרת נגישות מלאה</a>
+</section>
+
+<script>
+  // Accessibility widget: choices are a per-viewer convenience, stored in this browser only.
+  (function () {
+    const root = document.documentElement;
+    const KEY = 'orfelus-a11y';
+    const defaults = { size: 'normal', contrast: false, links: false, motion: false };
+    let state = Object.assign({}, defaults);
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (saved && typeof saved === 'object') state = Object.assign({}, defaults, saved);
+    } catch (e) { /* storage unavailable: use defaults */ }
+
+    const toggle = document.getElementById('a11yToggle');
+    const panel = document.getElementById('a11yPanel');
+    const resetBtn = document.getElementById('a11yReset');
+
+    function apply() {
+      root.classList.toggle('a11y-large', state.size === 'large');
+      root.classList.toggle('a11y-xlarge', state.size === 'xlarge');
+      root.classList.toggle('a11y-contrast', !!state.contrast);
+      root.classList.toggle('a11y-links', !!state.links);
+      root.classList.toggle('a11y-motion', !!state.motion);
+
+      panel.querySelectorAll('[data-a11y]').forEach((btn) => {
+        const key = btn.dataset.a11y;
+        const pressed = key === 'size' ? btn.dataset.value === state.size : !!state[key];
+        btn.setAttribute('aria-pressed', String(pressed));
+      });
+    }
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+    }
+
+    function setOpen(open) {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open) panel.querySelector('button').focus();
+    }
+
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    panel.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-a11y]');
+      if (!btn) return;
+      const key = btn.dataset.a11y;
+      if (key === 'size') state.size = btn.dataset.value;
+      else state[key] = !state[key];
+      apply();
+      save();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      state = Object.assign({}, defaults);
+      apply();
+      save();
+    });
+
+    apply();
+  })();
+</script>
+
 </body>
 </html>
