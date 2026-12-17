@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>הצהרת נגישות | אור פלוס</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent: #f97316;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.8;
+      font-size: 1.02rem;
+    }
+    .skip-link {
+      position: fixed; top: 12px; inset-inline-start: 12px; z-index: 2000;
+      background: #fff; color: #0f172a; padding: 10px 18px; border-radius: 10px;
+      font-weight: 700; transform: translateY(-200%); transition: transform .2s;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 60px 24px 80px; }
+    .back { display: inline-block; color: var(--accent); margin-bottom: 28px; font-weight: 500; }
+    .back:hover { text-decoration: underline; }
+    h1 { font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 900; margin-bottom: 10px; }
+    .updated { color: var(--text-muted); margin-bottom: 36px; font-size: 0.95rem; }
+    h2 { font-size: 1.35rem; font-weight: 700; margin: 36px 0 12px; color: var(--accent); }
+    p { margin-bottom: 14px; }
+    ul { margin: 0 0 14px 0; padding-inline-start: 22px; }
+    li { margin-bottom: 8px; }
+    .box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 22px; margin: 18px 0;
+    }
+    .todo { color: #fde68a; }
+    a.inline { color: var(--accent); text-decoration: underline; }
+    @media (max-width: 480px) { .wrap { padding: 40px 18px 60px; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+
+  <main id="main" class="wrap">
+    <a class="back" href="index.html">← חזרה לדף הבית</a>
+
+    <h1>הצהרת נגישות</h1>
+    <p class="updated">עודכן לאחרונה: <span class="todo">[להשלמה: תאריך]</span></p>
+
+    <h2>1. מחויבותנו</h2>
+    <p>אור פלוס - מאמן כושר אישי מחויב להנגשת האתר לכלל הציבור, לרבות אנשים עם מוגבלות, בהתאם לחוק שוויון זכויות לאנשים עם מוגבלות, התשנ"ח-1998, ולתקנות הנגישות החלות עליו.</p>
+
+    <h2>2. התקן והרמה</h2>
+    <p>האתר נבנה במטרה לעמוד בתקן הישראלי ת"י 5568, חלק 1, המבוסס על הנחיות WCAG 2.0, ברמה AA. הנגישות נבדקה באמצעות <span class="todo">[להשלמה: שיטת הבדיקה, למשל בדיקה ידנית עם מקלדת, קורא מסך ובודק נגישות אוטומטי]</span>.</p>
+
+    <h2>3. מה נעשה באתר</h2>
+    <ul>
+      <li>ניתן לנווט באתר בעזרת מקלדת בלבד, כולל קישור "דלג לתוכן הראשי" בתחילת כל עמוד.</li>
+      <li>לכל הקישורים והכפתורים יש הבחנה ויזואלית בעת מיקוד.</li>
+      <li>ניגודיות הצבעים נבחרה כך שהטקסט יהיה קריא.</li>
+      <li>התמונות והאלמנטים הדקורטיביים מוסתרים מקוראי מסך, והתוכן מתואר בטקסט.</li>
+      <li>האתר מותאם לטלפון נייד ולמסכים שונים, ותומך בהעדפת הפחתת אנימציות במכשיר.</li>
+      <li>כיוון הטקסט מוגדר לעברית (מימין לשמאל), והשפה האנגלית מסומנת בנפרד.</li>
+    </ul>
+
+    <h2>4. ליקויים ידועים</h2>
+    <p>אנו ממשיכים לשפר את האתר. חלק מהשירותים החיצוניים שאליהם האתר מפנה, כמו אפליקציית וואטסאפ, אינם בשליטתנו, ונשתדל לספק חלופה בטלפון או בדוא"ל במקרה של קושי.</p>
+
+    <h2>5. דרכי יצירת קשר בנושא נגישות</h2>
+    <div class="box">
+      <p>רכז/ת הנגישות: <span class="todo">[להשלמה: שם]</span><br>
+      טלפון: <a class="inline" href="tel:0528666556" dir="ltr">052-866-6556</a><br>
+      דוא"ל: <a class="inline" href="mailto:orfelus1@gmail.com" dir="ltr">orfelus1@gmail.com</a><br>
+      כתובת: הסתוונית 3, פתח תקווה</p>
+    </div>
+    <p>אם נתקלת בבעיית נגישות באתר, או אם אתה צריך מידע בצורה אחרת, פנה אלינו ונחזור אליך תוך <span class="todo">[להשלמה: מספר]</span> ימי עסקים.</p>
+
+    <h2>6. הליך הגשת פנייה</h2>
+    <p>בפנייה, כדאי לציין את העמוד שבו נתקלת בבעיה, את סוג הבעיה, ואת הדפדפן או המכשיר שבהם השתמשת. נתייחס לפנייה ונציע פתרון או חלופה סבירה.</p>
+
+    <h2>7. תאריך הבדיקה האחרונה</h2>
+    <p>הצהרה זו עודכנה לאחרונה בתאריך <span class="todo">[להשלמה: תאריך]</span>.</p>
+  </main>
+</body>
+</html>

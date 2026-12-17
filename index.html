@@ -95,7 +95,7 @@
     .btn svg { width: 22px; height: 22px; flex-shrink: 0; }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      background: linear-gradient(135deg, #c2410c, #9a3412);
       color: #fff;
       box-shadow: 0 8px 25px var(--accent-glow);
     }
@@ -818,6 +818,64 @@
       transform: translateY(0);
     }
 
+    /* ---------- Accessibility & legal helpers ---------- */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      inset-inline-start: 12px;
+      z-index: 2000;
+      background: #fff;
+      color: #0f172a;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      transform: translateY(-200%);
+      transition: transform 0.2s ease;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 24px;
+      margin-bottom: 18px;
+    }
+
+    .legal-links a {
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .legal-links a:hover { color: var(--accent); }
+
+    .business-id {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 960px) {
       .about-wrap { grid-template-columns: 1fr; gap: 50px; }
@@ -861,6 +919,8 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+
   <!-- ================= NAVBAR ================= -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
@@ -885,14 +945,14 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
 
     <!-- ================= HERO ================= -->
     <section class="hero" id="hero">
       <div class="container">
         <div class="hero-content">
           <div class="hero-badge reveal">
-            <span class="stars">★★★★★</span>
+            <span class="stars" role="img" aria-label="דירוג 5 כוכבים">★★★★★</span>
             <span>דירוג 5.0 בגוגל | פתח תקווה והסביבה</span>
           </div>
 
@@ -902,7 +962,7 @@
 
           <blockquote class="motto reveal">
             <div class="motto-he">"בעוד שנה תאחל לעצמך שהיית מתחיל היום"</div>
-            <div class="motto-en">"A year from now you will wish you had started today"</div>
+            <div class="motto-en" lang="en">"A year from now you will wish you had started today"</div>
           </blockquote>
 
           <p class="hero-sub reveal">
@@ -982,7 +1042,7 @@
               </svg>
             </div>
             <h3>ירידה במשקל וחיטוב</h3>
-            <p>תוכנית ממוקדת לשריפת שומן, עיצוב הגוף ושיפור ההרכב הגופני, עם ליווי צמוד לאורך כל הדרך להשגת תוצאות מדידות.</p>
+            <p>תוכנית ממוקדת לירידה במשקל ולעיצוב הגוף, עם ליווי צמוד ומעקב אחר ההתקדמות לאורך הדרך. התוצאות משתנות מאדם לאדם.</p>
           </article>
 
           <!-- Location flexibility -->
@@ -1020,7 +1080,7 @@
       <div class="container about-wrap">
         <div class="about-visual reveal">
           <div class="about-card">
-            <div class="big-initials">אפ</div>
+            <div class="big-initials" aria-hidden="true">אפ</div>
             <div class="card-caption">אור פלוס | מאמן כושר אישי</div>
             <div class="rating-badge">
               <svg class="google-g" viewBox="0 0 48 48" aria-hidden="true">
@@ -1031,7 +1091,7 @@
               </svg>
               <div class="rating-text">
                 <div class="rating-score">5.0</div>
-                <div class="rating-stars">★★★★★</div>
+                <div class="rating-stars" role="img" aria-label="דירוג 5 כוכבים">★★★★★</div>
                 <div class="rating-label">דירוג בגוגל</div>
               </div>
             </div>
@@ -1045,7 +1105,7 @@
             כמאמן כושר אישי עם מעל 10 שנות ניסיון בשטח, אני מאמין שכל אדם יכול להגיע להישגים מרשימים, בתנאי שהתוכנית מותאמת אליו. אני לא מציע אימון גנרי: כל מפגש נבנה סביב המטרות, היכולות והאורח החיים שלך.
           </p>
           <p>
-            הליווי שלי הוא צמוד ואישי. אני עוקב אחרי ההתקדמות, מתאים את האימונים בהתאם לצורך, ודואג שתישאר ממוקד ומונע גם בימים הקשים. התוצאה היא שינוי אמיתי ומתמשך, לא רק משהו זמני.
+            הליווי שלי הוא צמוד ואישי. אני עוקב אחרי ההתקדמות, מתאים את האימונים בהתאם לצורך, ודואג שתישאר ממוקד ומונע גם בימים הקשים. המטרה היא שינוי מתמשך שמתאים לאורח החיים שלך.
           </p>
           <ul class="about-highlights">
             <li>ליווי צמוד ומותאם אישית</li>
@@ -1129,7 +1189,7 @@
               <span class="logo-main">אור</span> <span class="logo-accent">פלוס</span>
               <span class="logo-sub">| אימון אישי</span>
             </a>
-            <p>מאמן כושר אישי בפתח תקווה עם מעל 10 שנות ניסיון. ליווי אישי, תוצאות אמיתיות ותוכנית שנבנית במיוחד בשבילך.</p>
+            <p>מאמן כושר אישי בפתח תקווה עם מעל 10 שנות ניסיון. ליווי אישי ותוכנית שנבנית במיוחד בשבילך.</p>
             <div class="payment-badge">
               <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="5" width="20" height="14" rx="2"/>
@@ -1193,6 +1253,16 @@
           </div>
         </div>
 
+        <nav class="legal-links" aria-label="מסמכים משפטיים">
+          <a href="privacy.html">מדיניות פרטיות</a>
+          <a href="terms.html">תקנון ותנאי שימוש</a>
+          <a href="accessibility.html">הצהרת נגישות</a>
+        </nav>
+
+        <p class="business-id">
+          אור פלוס - מאמן כושר אישי | הסתוונית 3, פתח תקווה | עוסק מורשה/פטור: [להשלמה: מספר עוסק]
+        </p>
+
         <div class="footer-bottom">
           &copy; <span id="year"></span> אור פלוס | מאמן כושר אישי. כל הזכויות שמורות.
         </div>
@@ -1203,7 +1273,7 @@
 
   <!-- ================= FLOATING WHATSAPP ================= -->
   <a href="https://wa.me/972528666556?text=%D7%94%D7%99%D7%99%20%D7%90%D7%95%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%90%D7%99%D7%9E%D7%95%D7%9F%20%D7%90%D7%99%D7%A9%D7%99"
-     target="_blank" rel="noopener" class="float-wa" aria-label="שליחת הודעה בוואטסאפ">
+     target="_blank" rel="noopener" class="float-wa" aria-label="שליחת הודעה בוואטסאפ (נפתח בחלון חדש)">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
     </svg>
