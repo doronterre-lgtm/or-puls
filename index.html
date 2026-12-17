@@ -1102,6 +1102,24 @@
       .section-header { margin-bottom: 52px; }
       .hero h1 { font-size: clamp(2.6rem, 11vw, 3.6rem); }
     }
+
+    /* ---------- Polish pass (Apple-like restraint) ---------- */
+    body { letter-spacing: -0.011em; }
+    .section-tag { background: transparent; border-color: rgba(249,115,22,.35); font-size: 0.8rem; letter-spacing: 0.12em; }
+    .section-title, .about-text h2, .hero h1 { text-wrap: balance; }
+    .hero-sub, .section-header p { text-wrap: pretty; }
+    .service-card { background: linear-gradient(180deg, #16223a 0%, #111b30 100%); backdrop-filter: blur(8px); }
+    .service-card h3 { font-size: 1.4rem; letter-spacing: -0.015em; }
+    .service-card p { font-size: 1.02rem; line-height: 1.65; }
+    .about-text .about-highlights li { background: rgba(30,41,59,.6); transition: border-color .3s, transform .3s; }
+    .about-text .about-highlights li:hover { border-color: rgba(249,115,22,.4); transform: translateY(-2px); }
+    .builder-box { background: linear-gradient(180deg, #1b2740 0%, #141e33 100%); border-color: rgba(255,255,255,.06); }
+    .option-label { border-radius: 16px; }
+    footer { background: #070d1a; }
+    .footer-bottom { font-size: 0.85rem; }
+    .btn { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, background .35s ease; }
+    .btn:active { transform: scale(0.98); }
+    @media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
   </style>
 </head>
 <body>
