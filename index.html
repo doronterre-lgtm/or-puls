@@ -1125,6 +1125,21 @@
     .section-title::after, .about-text h2::after { content: '.'; color: var(--accent); }
     .section-title span, .about-text h2 span { color: var(--text-main); }
     .section-title span::after { content: none; }
+
+    /* ---------- Desktop split layout: copy on one side, promo video on the other ---------- */
+    .hero-media { margin-top: 48px; }
+    .hero .promo-figure { max-width: none; margin: 0; }
+    @media (min-width: 1024px) {
+      .hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+      .hero-content { text-align: start; margin: 0; }
+      .hero-badge { margin-inline: 0; }
+      .hero-sub { margin-inline: 0; }
+      .motto { margin-inline: 0; }
+      .hero-buttons { justify-content: flex-start; }
+      .hero-stats { justify-content: flex-start; }
+      .hero h1 { font-size: clamp(3rem, 5vw, 4.6rem); }
+      .hero-media { margin-top: 0; }
+    }
   </style>
 </head>
 <body>
@@ -1210,25 +1225,19 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-<!-- ================= PROMO VIDEO ================= -->
-    <section class="promo" id="promo" aria-labelledby="promoTitle">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">סרטון</span>
-          <h2 class="section-title" id="promoTitle">אור פלוס, <span>בתנועה</span></h2>
-        </div>
-        <figure class="promo-figure reveal">
+        <div class="hero-media">
+          <figure class="promo-figure reveal">
           <video controls playsinline preload="metadata" aria-describedby="promoDesc">
             <source src="promo.mp4" type="video/mp4">
             הדפדפן שלך אינו תומך בהצגת וידאו.
           </video>
           <figcaption id="promoDesc">סרטון פרסומת של 16 שניות עם מוזיקת רקע: אור פלוס, מאמן כושר אישי בפתח תקווה, עם המוטו, ההתמחויות ופרטי הקשר.</figcaption>
         </figure>
+        </div>
       </div>
     </section>
+
+
 
         <!-- ================= SERVICES ================= -->
     <section class="services" id="services">
