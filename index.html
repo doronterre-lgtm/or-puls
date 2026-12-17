@@ -1140,6 +1140,68 @@
       .hero h1 { font-size: clamp(3rem, 5vw, 4.6rem); }
       .hero-media { margin-top: 0; }
     }
+
+    /* ---------- Mobile navigation menu ---------- */
+    .nav-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.7);
+      cursor: pointer;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text-main);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .about-big { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 8px; }
+    .about-big-num {
+      font-size: clamp(4.5rem, 10vw, 6rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--accent), #fdba74);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .about-big-label { color: var(--text-muted); font-size: 1.05rem; }
+
+    @media (max-width: 768px) {
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        inset-inline: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: rgba(15, 23, 42, 0.97);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border);
+        padding: 8px 24px 20px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { border-bottom: 1px solid var(--border); }
+      .nav-links li:last-child { border-bottom: none; }
+      .nav-links a { display: block; padding: 16px 0; font-size: 1.05rem; color: var(--text-main); }
+      .nav-links a::after { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1154,8 +1216,12 @@
         <span class="logo-sub">| אימון אישי</span>
       </a>
 
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="פתיחת תפריט ניווט">
+        <span></span><span></span><span></span>
+      </button>
+
       <nav aria-label="ניווט ראשי">
-        <ul class="nav-links">
+        <ul class="nav-links" id="navLinks">
           <li><a href="#services">התמחויות</a></li>
           <li><a href="#about">אודות</a></li>
           <li><a href="#builder">בנה את האימון שלך</a></li>
@@ -1316,6 +1382,10 @@
       <div class="container about-wrap">
         <div class="about-visual reveal">
           <div class="about-card">
+            <div class="about-big" aria-hidden="true">
+              <span class="about-big-num">10+</span>
+              <span class="about-big-label">שנות ניסיון</span>
+            </div>
             <div class="card-caption">אור פלוס | מאמן כושר אישי</div>
             <div class="rating-badge">
               <svg class="google-g" viewBox="0 0 48 48" aria-hidden="true">
@@ -1514,6 +1584,23 @@
 
 
   <script>
+    // Mobile menu toggle
+    (function () {
+      const toggle = document.getElementById('navToggle');
+      const links = document.getElementById('navLinks');
+      if (!toggle || !links) return;
+      const setOpen = (open) => {
+        links.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'סגירת תפריט ניווט' : 'פתיחת תפריט ניווט');
+      };
+      toggle.addEventListener('click', () => setOpen(!links.classList.contains('open')));
+      links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && links.classList.contains('open')) { setOpen(false); toggle.focus(); }
+      });
+    })();
+
     // Navbar background on scroll
     const navbar = document.getElementById('navbar');
     const onScroll = () => {
