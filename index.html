@@ -234,6 +234,18 @@
       .hero-buttons .btn { width: 100%; }
       .hero-stats { gap: 28px; }
       .reveal { transition-duration: 0.01s; }
+      .icon-wrap { margin-bottom: 16px; }
+      /* Floating buttons: smaller, and the accessibility button shows only its icon */
+      .float-wa { width: 48px; height: 48px; bottom: 16px; left: 16px; }
+      .float-wa svg { width: 24px; height: 24px; }
+      .a11y-fab { bottom: 16px; right: 16px; min-height: 48px; width: 48px; height: 48px; padding: 0; justify-content: center; gap: 0; }
+      .a11y-fab .a11y-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .a11y-fab svg { width: 26px; height: 26px; }
+      .a11y-panel { bottom: 76px; right: 16px; }
+      /* Touch targets: at least 44px tall */
+      .footer-list a, .legal-links a, .logo, .business-id a { display: inline-flex; align-items: center; min-height: 44px; }
+      .legal-links { gap: 8px 20px; }
+      body { padding-bottom: 24px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
