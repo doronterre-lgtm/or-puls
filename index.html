@@ -272,12 +272,7 @@
       letter-spacing: -1px;
     }
 
-    .hero h1 .highlight {
-      background: linear-gradient(135deg, var(--accent), #fb923c);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
+    .hero h1 .highlight { color: var(--accent); }
 
     .motto {
       border-inline-start: 4px solid var(--accent);
@@ -816,8 +811,21 @@
     /* ---------- Scroll reveal ---------- */
     .reveal {
       opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
+      transform: translateY(24px);
+      transition: opacity 1s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    /* Thin scroll-progress line at the top of the page (transform only, no layout cost) */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 2000;
+      pointer-events: none;
     }
 
     .reveal.visible {
@@ -1207,6 +1215,7 @@
   </style>
 </head>
 <body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <a class="skip-link" href="#main">דלג לתוכן הראשי</a>
 
@@ -1838,5 +1847,22 @@
   })();
 </script>
 
+<script>
+  (function () {
+    const bar = document.getElementById('scrollProgress');
+    if (!bar) return;
+    let queued = false;
+    function update() {
+      queued = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? window.scrollY / max : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    }
+    window.addEventListener('scroll', () => {
+      if (!queued) { queued = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  })();
+</script>
 </body>
 </html>
