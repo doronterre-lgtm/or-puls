@@ -200,6 +200,23 @@
     html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     html.a11y-motion .reveal { opacity: 1; transform: none; }
 
+
+    /* ---------- Process & FAQ ---------- */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: none; }
+    .step-card { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 40px; }
+    .step-badge { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 800; margin-bottom: 20px; }
+    .step-card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; }
+    .step-card p { color: var(--muted); }
+    .faq-wrap { max-width: 880px; }
+    .faq-list { display: grid; gap: 12px; }
+    .faq-list details { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 0 28px; }
+    .faq-list summary { min-height: 56px; display: flex; align-items: center; cursor: pointer; font-weight: 700; font-size: 1.1rem; list-style: none; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: "+"; margin-inline-start: auto; color: var(--accent); font-size: 1.5rem; font-weight: 400; }
+    .faq-list details[open] summary::after { content: "–"; }
+    .faq-list details p { color: var(--muted); padding-bottom: 20px; }
+    .faq-list summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+
     /* ---------- Mobile ---------- */
 
     /* ---------- Pinned services (desktop, motion allowed) ---------- */
@@ -234,6 +251,8 @@
       .hero-buttons .btn { width: 100%; }
       .hero-stats { gap: 28px; }
       .reveal { transition-duration: 0.01s; }
+      .steps { grid-template-columns: 1fr; }
+      .step-card { padding: 28px; }
       .icon-wrap { margin-bottom: 16px; }
       /* Floating buttons: smaller, and the accessibility button shows only its icon */
       .float-wa { width: 48px; height: 48px; bottom: 16px; left: 16px; }
@@ -429,6 +448,57 @@
             <li>אימון בבית, בסטודיו או בחוץ</li>
             <li>תשלום נוח, כולל כרטיס אשראי</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section class="process section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">איך זה עובד</span>
+          <h2 class="display">מההתחלה <span>ועד האימון הראשון</span></h2>
+        </div>
+        <ol class="steps">
+          <li class="step-card reveal">
+            <span class="step-badge" aria-hidden="true">1</span>
+            <h3>פנייה</h3>
+            <p>כותבים לי בוואטסאפ או מתקשרים, ואנחנו קובעים שיחת היכרות קצרה.</p>
+          </li>
+          <li class="step-card reveal">
+            <span class="step-badge" aria-hidden="true">2</span>
+            <h3>תוכנית</h3>
+            <p>בונים תוכנית שמותאמת למטרה, לגוף ולאורח החיים שלך.</p>
+          </li>
+          <li class="step-card reveal">
+            <span class="step-badge" aria-hidden="true">3</span>
+            <h3>אימון</h3>
+            <p>מתחילים להתאמן, עם מעקב והתאמות לאורך הדרך.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="faq section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">שאלות נפוצות</span>
+          <h2 class="display">כל מה <span>שרציתם לדעת</span></h2>
+        </div>
+        <div class="faq-list reveal">
+          <details>
+            <summary>איפה מתאמנים?</summary>
+            <p>בבית הלקוח, בסטודיו ברחוב הסתוונית 3 בפתח תקווה, או בחוץ, בפארקים ובשטחים פתוחים בפתח תקווה ובקעת אונו.</p>
+          </details>
+          <details>
+            <summary>האימון אישי או בקבוצה?</summary>
+            <p>שניהם. אימון אישי 1 על 1, או אימוני זוגות וקבוצות קטנות.</p>
+          </details>
+          <details>
+            <summary>אפשר לשלם בכרטיס אשראי?</summary>
+            <p>כן.</p>
+          </details>
         </div>
       </div>
     </section>
